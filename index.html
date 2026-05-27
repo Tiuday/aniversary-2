@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Story ~ The Comic ~ Vol. 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Bangers&family=Permanent+Marker&family=Caveat:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Patrick Hand', cursive;
+    background-color: #fdf4e3;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.12) 1px, transparent 0);
+    background-size: 14px 14px;
+    color: #1a1a1a;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at top, rgba(255,93,143,0.06), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(67,97,238,0.06), transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 24px 70px;
+  }
+  .chapter-label {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    color: #e63946;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 0 #ffd60a;
+  }
+  .chapter-title {
+    font-family: 'Bowlby One SC', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 36px;
+    color: #1a1a1a;
+    text-shadow: 4px 4px 0 #ffd60a, 4px 4px 0 1px #000;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .panel-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .panel-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .panel-row.full { grid-template-columns: 1fr; }
+
+  /* ===== PANELS (the heart of the comic) ===== */
+  .panel {
+    position: relative;
+    border: 5px solid #000;
+    border-radius: 4px;
+    box-shadow: 8px 8px 0 #000;
+    padding: 28px 22px;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .panel.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .panel:hover { transform: translate(-3px, -3px) !important; box-shadow: 11px 11px 0 #000; }
+  .panel.tilt-l { transform: rotate(-1deg) translateY(30px); }
+  .panel.tilt-r { transform: rotate(1deg) translateY(30px); }
+  .panel.tilt-l.visible { transform: rotate(-1deg); }
+  .panel.tilt-r.visible { transform: rotate(1deg); }
+
+  /* halftone overlay for every panel */
+  .panel::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.18) 1px, transparent 0);
+    background-size: 6px 6px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .panel > * { position: relative; z-index: 2; }
+
+  /* panel backgrounds */
+  .bg-pink { background: linear-gradient(135deg, #ffc0d3 0%, #ff8fab 100%); }
+  .bg-blue { background: linear-gradient(135deg, #a8d8ff 0%, #5a9ee6 100%); }
+  .bg-yellow { background: linear-gradient(135deg, #fff4a3 0%, #ffd60a 100%); }
+  .bg-night { background: linear-gradient(180deg, #0a0e3f 0%, #2d1b69 50%, #4361ee 100%); color: #fff; }
+  .bg-sunset { background: linear-gradient(135deg, #ff9a76 0%, #ff5d8f 50%, #9d4edd 100%); }
+  .bg-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+  .bg-holi { background: linear-gradient(135deg, #ff5d8f 0%, #ffd60a 20%, #06d6a0 40%, #4361ee 60%, #9d4edd 80%, #e63946 100%); }
+  .bg-cream { background: linear-gradient(135deg, #fdf4e3 0%, #f5e6c8 100%); }
+  .bg-grey { background: linear-gradient(135deg, #4a4a55 0%, #2a2a35 100%); color: #fff; }
+  .bg-lavender { background: linear-gradient(135deg, #d4b5ff 0%, #9d4edd 100%); }
+  .bg-rose { background: linear-gradient(135deg, #ffb3c1 0%, #e63946 100%); color: #fff; }
+  .bg-mint { background: linear-gradient(135deg, #b8f5d8 0%, #06d6a0 100%); }
+  .bg-dawn { background: linear-gradient(180deg, #ffd1a3 0%, #ffb3c1 50%, #c8a8e9 100%); }
+  .bg-soft-pink { background: linear-gradient(135deg, #fff0f5 0%, #ffd6e0 100%); }
+
+  /* ===== TEXT INSIDE PANELS ===== */
+  .panel-narration {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    background: rgba(253, 244, 227, 0.95);
+    border: 3px solid #000;
+    border-radius: 3px;
+    padding: 10px 14px;
+    box-shadow: 4px 4px 0 #000;
+    margin-top: 16px;
+    color: #1a1a1a;
+  }
+  .panel-narration strong {
+    font-family: 'Permanent Marker', cursive;
+    color: #e63946;
+    font-weight: normal;
+  }
+
+  .panel-caption {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    color: #1a1a1a;
+    text-align: center;
+    margin: 8px 0;
+  }
+  .panel-caption.light { color: #fff; text-shadow: 2px 2px 0 #000; }
+
+  /* ===== SPEECH BUBBLES ===== */
+  .bubble {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.05rem;
+    box-shadow: 3px 3px 0 #000;
+    max-width: 85%;
+    color: #1a1a1a;
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 30px;
+    width: 0; height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 16px solid #000;
+  }
+  .bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 33px;
+    width: 0; height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 13px solid #fff;
+    z-index: 1;
+  }
+  .bubble.right::after { left: auto; right: 30px; }
+  .bubble.right::before { left: auto; right: 33px; }
+  .bubble.shout {
+    background: #ffd60a;
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    transform: rotate(-2deg);
+    border-width: 4px;
+    text-transform: uppercase;
+  }
+  .bubble.shout::before { border-top-color: #ffd60a; }
+  .bubble.thought {
+    border-radius: 50%;
+    padding: 16px 22px;
+    background: #f0f0f0;
+    font-style: italic;
+  }
+  .bubble.thought::after, .bubble.thought::before {
+    border: none;
+    background: #f0f0f0;
+    border-radius: 50%;
+    border: 3px solid #000;
+    width: 12px; height: 12px;
+    bottom: -18px; left: 20px;
+  }
+  .bubble.thought::before {
+    width: 6px; height: 6px;
+    bottom: -28px; left: 12px;
+  }
+
+  /* ===== SFX TEXT ===== */
+  .sfx {
+    position: absolute;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+    color: #ffd60a;
+    -webkit-text-stroke: 2px #000;
+    text-stroke: 2px #000;
+    text-shadow: 4px 4px 0 #000;
+    letter-spacing: 2px;
+    transform: rotate(-8deg);
+    z-index: 5;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .sfx.red { color: #e63946; }
+  .sfx.pink { color: #ff5d8f; }
+  .sfx.green { color: #06d6a0; }
+  .sfx.cyan { color: #4cc9f0; }
+  .sfx.purple { color: #9d4edd; }
+  .sfx.white { color: #fff; }
+  .sfx.tr { top: 12px; right: 18px; transform: rotate(8deg); }
+  .sfx.tl { top: 12px; left: 18px; }
+  .sfx.br { bottom: 18px; right: 18px; transform: rotate(-4deg); }
+  .sfx.bl { bottom: 18px; left: 18px; transform: rotate(6deg); }
+
+  /* ===== QUOTE CARDS ===== */
+  .quote-card {
+    background: #1a1a1a;
+    color: #fff;
+    border: 5px solid #e63946;
+    border-radius: 6px;
+    padding: 40px 32px;
+    margin: 36px auto;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 10px 10px 0 #000;
+    position: relative;
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    line-height: 1.4;
+    opacity: 0; transform: translateY(30px);
+  }
+  .quote-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .quote-card::before, .quote-card::after {
+    position: absolute;
+    font-family: 'Bowlby One SC', serif;
+    font-size: 5rem;
+    color: #e63946;
+    line-height: 1;
+  }
+  .quote-card::before { content: '"'; top: 6px; left: 18px; }
+  .quote-card::after { content: '"'; bottom: -30px; right: 18px; }
+  .quote-card.cream {
+    background: #fdf4e3;
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+  }
+  .quote-card.cream::before, .quote-card.cream::after { color: #1a1a1a; }
+
+  /* ===== CHAPTER DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    max-width: 800px;
+    gap: 16px;
+  }
+  .divider .line {
+    flex: 1;
+    border-top: 3px dashed #1a1a1a;
+  }
+  .divider .heart {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #e63946, #ffd60a, #06d6a0, #4361ee, #9d4edd, #ff5d8f, #e63946);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    animation: heartBeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,93,143,0.25), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(67,97,238,0.18), transparent 50%),
+      #fdf4e3;
+    padding: 80px 24px;
+  }
+  .cover-title {
+    font-family: 'Bowlby One SC', sans-serif;
+    font-size: clamp(2.2rem, 6.5vw, 5rem);
+    line-height: 0.98;
+    color: #1a1a1a;
+    text-shadow:
+      6px 6px 0 #ffd60a,
+      6px 6px 0 1px #000,
+      12px 12px 0 #e63946,
+      12px 12px 0 1px #000;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .cover-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    color: #1a1a1a;
+    margin-top: 30px;
+    max-width: 600px;
+    font-weight: 700;
+  }
+  .cover-badge {
+    position: absolute;
+    top: 40px; right: 40px;
+    background: #e63946;
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    padding: 14px 22px;
+    border: 4px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    transform: rotate(8deg);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .cover-pricetag {
+    position: absolute;
+    top: 40px; left: 40px;
+    background: #ffd60a;
+    color: #1a1a1a;
+    font-family: 'Bangers', cursive;
+    padding: 12px 20px;
+    border: 4px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    transform: rotate(-6deg);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+  .cover-art {
+    margin: 30px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .cover-art svg { width: 180px; height: 240px; }
+  .cover-heart {
+    width: 90px; height: 90px;
+    margin: 0 -10px;
+    z-index: 3;
+    animation: heartBeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(4px 4px 0 #000);
+  }
+  .turn-page-hint {
+    position: absolute;
+    bottom: 30px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ===== CHARACTER SHEET / LISTS ===== */
+  .char-sheet {
+    background: #fdf4e3;
+    border: 4px dashed #1a1a1a;
+    padding: 22px;
+    border-radius: 6px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .char-sheet h4 {
+    font-family: 'Bangers', cursive;
+    color: #e63946;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    margin-top: 14px;
+  }
+  .char-sheet h4:first-child { margin-top: 0; }
+
+  /* ===== SAVE THE DATE CARD ===== */
+  .save-date {
+    background: linear-gradient(135deg, #ffd60a 0%, #ff5d8f 50%, #e63946 100%);
+    border: 6px solid #000;
+    box-shadow: 12px 12px 0 #000;
+    padding: 50px 32px;
+    text-align: center;
+    margin: 36px auto;
+    max-width: 700px;
+    transform: rotate(-2deg);
+    position: relative;
+    opacity: 0;
+  }
+  .save-date.visible { opacity: 1; transition: opacity 0.8s ease; }
+  .save-date .rings { font-size: 2rem; position: absolute; top: 12px; }
+  .save-date .rings.l { left: 20px; }
+  .save-date .rings.r { right: 20px; }
+  .save-date h3 {
+    font-family: 'Bowlby One SC', sans-serif;
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 12px;
+  }
+  .save-date .date {
+    font-family: 'Bowlby One SC', sans-serif;
+    color: #fff;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    text-shadow: 5px 5px 0 #000;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin: 16px 0;
+  }
+  .save-date .subtitle {
+    font-family: 'Caveat', cursive;
+    color: #1a1a1a;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 14px;
+  }
+
+  /* ===== FINAL PAGE ===== */
+  .final-page {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at center, #ff5d8f 0%, #c1207c 40%, #1a1a1a 100%);
+    color: #fff;
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .final-page .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 60% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 50%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 90%, #fff, transparent),
+      radial-gradient(2px 2px at 50% 50%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 10%, #fff, transparent);
+    background-size: 400px 400px;
+    animation: twinkle 4s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+  .final-page > * { position: relative; z-index: 2; }
+  .final-title {
+    font-family: 'Bowlby One SC', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    color: #ffd60a;
+    text-shadow: 6px 6px 0 #1a1a1a, 6px 6px 0 1px #000;
+    letter-spacing: 3px;
+    margin-bottom: 36px;
+    line-height: 1;
+  }
+  .final-text {
+    font-family: 'Patrick Hand', cursive;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    max-width: 700px;
+    margin: 16px auto;
+    line-height: 1.6;
+  }
+  .final-quote {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    color: #ffd60a;
+    margin: 40px auto;
+    line-height: 1.3;
+    max-width: 700px;
+    text-shadow: 3px 3px 0 #000;
+  }
+  .final-signature {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-top: 30px;
+    transform: rotate(-4deg);
+    color: #ff5d8f;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .final-footer {
+    margin-top: 40px;
+    font-family: 'Bangers', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+
+  /* ===== FLOATING HEARTS ===== */
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .float-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.8rem;
+    animation: floatUp linear forwards;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(360deg); }
+  }
+
+  /* ===== PDF BUTTON ===== */
+  .pdf-btn {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: #e63946;
+    color: #fff;
+    border: 4px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 14px 22px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .pdf-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+  .pdf-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+  .pdf-btn:disabled { opacity: 0.7; cursor: wait; }
+
+  /* hide stuff during pdf export */
+  body.pdf-mode .floating-hearts,
+  body.pdf-mode .pdf-btn { display: none !important; }
+  body.pdf-mode .panel,
+  body.pdf-mode .quote-card,
+  body.pdf-mode .save-date { opacity: 1 !important; transform: none !important; }
+  body.pdf-mode .panel.tilt-l { transform: rotate(-1deg) !important; }
+  body.pdf-mode .panel.tilt-r { transform: rotate(1deg) !important; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .panel-row, .panel-row.three { grid-template-columns: 1fr; gap: 22px; }
+    .page { padding: 50px 16px; }
+    .cover-badge, .cover-pricetag { font-size: 0.85rem; padding: 8px 14px; top: 20px; }
+    .cover-badge { right: 18px; }
+    .cover-pricetag { left: 18px; }
+    .cover-art svg { width: 130px; height: 180px; }
+    .cover-heart { width: 60px; height: 60px; }
+    .panel { padding: 22px 18px; min-height: 240px; }
+    .sfx { font-size: 1.4rem; }
+    .quote-card { padding: 30px 20px; }
+    .pdf-btn { bottom: 16px; right: 16px; padding: 10px 16px; font-size: 0.95rem; }
+  }
+
+  /* SVG char positioning helper */
+  .char-wrap { display: flex; justify-content: center; align-items: center; flex: 1; padding: 8px 0; }
+  .char-wrap svg { max-width: 100%; height: auto; }
+  .scene { position: relative; min-height: 200px; }
+
+  /* IG-themed phone */
+  .phone-mock {
+    background: #fff;
+    border: 4px solid #000;
+    border-radius: 22px;
+    padding: 14px 12px;
+    box-shadow: 5px 5px 0 #000;
+    max-width: 320px;
+    margin: 12px auto;
+    font-family: 'Patrick Hand', cursive;
+    color: #1a1a1a;
+    font-size: 0.95rem;
+  }
+  .phone-mock .top {
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+  }
+  .phone-mock .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    padding: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-mock .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .phone-mock .msg {
+    padding: 8px 12px;
+    border-radius: 16px;
+    margin: 6px 0;
+    max-width: 80%;
+    line-height: 1.3;
+  }
+  .phone-mock .msg.in { background: #f0f0f0; border-top-left-radius: 4px; }
+  .phone-mock .msg.out {
+    background: linear-gradient(45deg, #dc2743, #cc2366);
+    color: #fff;
+    margin-left: auto;
+    border-top-right-radius: 4px;
+  }
+  .typing { display: inline-block; padding: 6px 12px; background: #f0f0f0; border-radius: 16px; font-size: 0.85rem; color: #888; }
+  .typing span {
+    display: inline-block; width: 6px; height: 6px;
+    background: #888; border-radius: 50%; margin: 0 1px;
+    animation: typingDot 1.4s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* IG reel mockup */
+  .reel-card {
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px auto;
+    max-width: 280px;
+    font-family: 'Patrick Hand', cursive;
+    color: #1a1a1a;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .reel-card .reel-thumb {
+    width: 100%; height: 120px;
+    background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+    border: 2px solid #000;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .reel-card .reel-stats { display: flex; justify-content: space-around; font-size: 0.9rem; }
+
+  /* video call panel */
+  .video-call {
+    background: #000;
+    border: 4px solid #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    max-width: 260px;
+    margin: 0 auto;
+    box-shadow: 5px 5px 0 #000;
+  }
+  .video-call .top-half, .video-call .bottom-half {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .video-call .top-half { background: linear-gradient(135deg, #ffc0d3, #ff8fab); border-bottom: 3px solid #fff; }
+  .video-call .bottom-half { background: linear-gradient(135deg, #a8d8ff, #5a9ee6); }
+  .video-call .label {
+    position: absolute; bottom: 4px; left: 6px;
+    color: #fff; font-family: 'Bangers'; font-size: 0.85rem; letter-spacing: 1.5px;
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  /* hero pose bubbles */
+  .trait-bubbles {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin-top: 16px;
+  }
+  .trait {
+    font-family: 'Bangers', cursive;
+    padding: 6px 14px;
+    border: 3px solid #000;
+    border-radius: 16px;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    box-shadow: 3px 3px 0 #000;
+  }
+  .trait.yel { background: #ffd60a; }
+  .trait.cy { background: #4cc9f0; color: #fff; }
+  .trait.gr { background: #06d6a0; color: #fff; }
+  .trait.pk { background: #ffb3c1; }
+
+  /* NYC skyline scene */
+  .nyc-scene {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(180deg, #0a0e3f 0%, #2d1b69 60%, #4361ee 100%);
+    position: relative;
+    border: 3px solid #000;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  /* small hearts in cover heart */
+  .pulse-heart-svg { filter: drop-shadow(4px 4px 0 #000); }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div class="floating-hearts" id="hearts"></div>
+
+<!-- PDF Save Button -->
+<button class="pdf-btn" id="pdfBtn">📕 SAVE AS PDF</button>
+
+<!-- =================================================================== -->
+<!-- COVER PAGE                                                          -->
+<!-- =================================================================== -->
+<section class="page cover-page">
+  <div class="cover-pricetag">MAY 2026</div>
+  <div class="cover-badge">VOL. 1<br/>3 MONTHS</div>
+
+  <h1 class="cover-title">DAY-DAY<br/><span style="font-size:0.7em;color:#e63946;text-shadow:3px 3px 0 #000;">&amp;</span><br/>CHEESECAKE<br/><span style="font-size:0.42em;color:#1a1a1a;text-shadow:2px 2px 0 #ffd60a;">~ a love story in panels ~</span></h1>
+
+  <div class="cover-art">
+    <!-- HER -->
+    <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- curls around head -->
+      <circle cx="30" cy="22" r="9" fill="#3a2418"/>
+      <circle cx="42" cy="14" r="9" fill="#3a2418"/>
+      <circle cx="55" cy="13" r="10" fill="#3a2418"/>
+      <circle cx="68" cy="18" r="9" fill="#3a2418"/>
+      <circle cx="74" cy="32" r="8" fill="#3a2418"/>
+      <circle cx="26" cy="36" r="8" fill="#3a2418"/>
+      <circle cx="32" cy="50" r="7" fill="#3a2418"/>
+      <circle cx="70" cy="48" r="7" fill="#3a2418"/>
+      <!-- face -->
+      <ellipse cx="50" cy="38" rx="22" ry="24" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+      <!-- bangs -->
+      <path d="M 30 28 Q 50 18 70 28 Q 60 32 50 30 Q 40 32 30 28" fill="#3a2418"/>
+      <!-- eyes -->
+      <ellipse cx="42" cy="40" rx="4.5" ry="5.5" fill="#000"/>
+      <ellipse cx="58" cy="40" rx="4.5" ry="5.5" fill="#000"/>
+      <circle cx="43" cy="38" r="1.6" fill="#fff"/>
+      <circle cx="59" cy="38" r="1.6" fill="#fff"/>
+      <circle cx="41" cy="41" r="0.8" fill="#fff"/>
+      <circle cx="57" cy="41" r="0.8" fill="#fff"/>
+      <!-- lashes -->
+      <path d="M 38 36 L 36 34 M 41 34 L 40 32 M 45 35 L 45 32" stroke="#000" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M 55 35 L 55 32 M 59 34 L 60 32 M 62 36 L 64 34" stroke="#000" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <!-- cheeks -->
+      <circle cx="38" cy="46" r="2.5" fill="#ff8fab" opacity="0.7"/>
+      <circle cx="62" cy="46" r="2.5" fill="#ff8fab" opacity="0.7"/>
+      <!-- smile -->
+      <path d="M 45 50 Q 50 54 55 50" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- body -->
+      <rect x="36" y="60" width="28" height="32" rx="4" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+      <!-- heart on dress -->
+      <path d="M 50 72 C 47 69, 43 71, 45 76 L 50 81 L 55 76 C 57 71, 53 69, 50 72 Z" fill="#fff"/>
+      <!-- arms -->
+      <rect x="28" y="62" width="10" height="22" rx="5" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+      <rect x="62" y="62" width="10" height="22" rx="5" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+      <!-- yellow bracelet -->
+      <ellipse cx="33" cy="82" rx="6" ry="2.5" fill="#ffd60a" stroke="#000" stroke-width="1.5"/>
+      <!-- legs (blue pants) -->
+      <rect x="38" y="92" width="10" height="32" fill="#4361ee" stroke="#000" stroke-width="2"/>
+      <rect x="52" y="92" width="10" height="32" fill="#4361ee" stroke="#000" stroke-width="2"/>
+      <!-- shoes -->
+      <ellipse cx="43" cy="128" rx="6" ry="3" fill="#1a1a1a"/>
+      <ellipse cx="57" cy="128" rx="6" ry="3" fill="#1a1a1a"/>
+    </svg>
+
+    <!-- pulsing heart -->
+    <svg class="cover-heart pulse-heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 50 80 L 12 40 C 5 25, 22 8, 35 18 L 50 32 L 65 18 C 78 8, 95 25, 88 40 Z" fill="#e63946" stroke="#000" stroke-width="3"/>
+      <circle cx="35" cy="32" r="6" fill="#fff" opacity="0.5"/>
+    </svg>
+
+    <!-- HIM -->
+    <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- face -->
+      <ellipse cx="50" cy="40" rx="22" ry="24" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+      <!-- middle-parted hair -->
+      <path d="M 28 32 Q 28 18 50 16 Q 72 18 72 32 L 72 36 Q 60 30 50 30 Q 40 30 28 36 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+      <line x1="50" y1="16" x2="50" y2="30" stroke="#000" stroke-width="1.5"/>
+      <!-- eyes (smaller) -->
+      <ellipse cx="42" cy="42" rx="2.8" ry="3.2" fill="#000"/>
+      <ellipse cx="58" cy="42" rx="2.8" ry="3.2" fill="#000"/>
+      <circle cx="42.5" cy="41" r="1" fill="#fff"/>
+      <circle cx="58.5" cy="41" r="1" fill="#fff"/>
+      <!-- brows -->
+      <path d="M 38 36 L 46 35" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 54 35 L 62 36" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- nose -->
+      <path d="M 50 46 L 49 50 L 51 50 Z" fill="#c9a07e"/>
+      <!-- smile -->
+      <path d="M 44 54 Q 50 58 56 54" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- body (red shirt) -->
+      <rect x="35" y="62" width="30" height="32" rx="4" fill="#e63946" stroke="#000" stroke-width="2"/>
+      <!-- camera icon -->
+      <rect x="45" y="74" width="10" height="7" rx="1" fill="#fff" stroke="#000" stroke-width="1.2"/>
+      <circle cx="50" cy="77.5" r="2" fill="#1a1a1a"/>
+      <rect x="47" y="72" width="6" height="2.5" fill="#fff" stroke="#000" stroke-width="1"/>
+      <!-- arms -->
+      <rect x="27" y="64" width="10" height="22" rx="5" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+      <rect x="63" y="64" width="10" height="22" rx="5" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+      <!-- gold bracelet on LEFT wrist (his left = viewer's right) - wait, "left wrist she gave him" - viewer-right side -->
+      <ellipse cx="68" cy="84" rx="6" ry="2.5" fill="#ffd60a" stroke="#000" stroke-width="1.5"/>
+      <circle cx="68" cy="84" r="1.3" fill="#e63946"/>
+      <!-- legs (black pants) -->
+      <rect x="37" y="94" width="11" height="32" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+      <rect x="52" y="94" width="11" height="32" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+      <!-- shoes -->
+      <ellipse cx="42.5" cy="128" rx="6" ry="3" fill="#3a2418"/>
+      <ellipse cx="57.5" cy="128" rx="6" ry="3" fill="#3a2418"/>
+    </svg>
+  </div>
+
+  <p class="cover-subtitle">a love letter, drawn panel by panel.<br/>for my cheesecake. from your day-day.<br/><span style="font-family:'Bangers',cursive;color:#e63946;letter-spacing:2px;">20 feb 2026 ✦ forever</span></p>
+
+  <div class="turn-page-hint">↓ turn the page ↓</div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CH 1 — BEFORE HER                                                   -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER ONE</div>
+  <h2 class="chapter-title">BEFORE HER</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-grey tilt-l">
+      <div class="char-wrap scene">
+        <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" style="max-width:160px;opacity:0.7;">
+          <!-- sad him -->
+          <ellipse cx="60" cy="46" rx="24" ry="26" fill="#a89580" stroke="#000" stroke-width="2"/>
+          <path d="M 36 38 Q 36 20 60 18 Q 84 20 84 38 L 84 42 Q 72 36 60 36 Q 48 36 36 42 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <line x1="60" y1="18" x2="60" y2="36" stroke="#000" stroke-width="1.5"/>
+          <!-- closed sad eyes -->
+          <path d="M 47 48 Q 51 50 55 48" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 65 48 Q 69 50 73 48" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- tear -->
+          <path d="M 52 54 Q 50 60 52 64 Q 54 60 52 54" fill="#4cc9f0" stroke="#000" stroke-width="1"/>
+          <!-- frown -->
+          <path d="M 53 64 Q 60 60 67 64" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="72" width="40" height="36" rx="5" fill="#5a5a5a" stroke="#000" stroke-width="2"/>
+        </svg>
+        <div class="bubble thought right" style="margin-top:12px;align-self:flex-end;">I was nobody.<br/>I was dead inside.</div>
+      </div>
+      <div class="sfx tl white" style="font-size:1.4rem;">...alone...</div>
+    </div>
+
+    <div class="panel bg-cream tilt-r">
+      <div style="font-family:'Permanent Marker',cursive;font-size:1.5rem;color:#1a1a1a;line-height:1.5;text-align:center;margin:auto 0;">
+        I was in depression.<br/>
+        I was a nobody.<br/>
+        I was <span style="text-decoration:line-through;color:#888;">alive</span> <span style="color:#e63946;">dead</span>.
+      </div>
+      <div class="sfx br" style="color:#888;-webkit-text-stroke:1.5px #000;font-size:1.3rem;">...silence...</div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-ig full" style="grid-column: 1 / -1;">
+      <div class="phone-mock" style="background:#fff;">
+        <div class="top">
+          <div class="avatar"><div class="avatar-inner" style="background:linear-gradient(135deg,#a8d8ff,#5a9ee6);font-size:18px;">📷</div></div>
+          <div>
+            <div>@you.creates</div>
+            <div style="font-size:0.75rem;color:#888;font-weight:normal;">Content Creator • 12.4K followers</div>
+          </div>
+        </div>
+        <div class="reel-card" style="margin:0;">
+          <div class="reel-thumb">🎬</div>
+          <div class="reel-stats">
+            <span>❤️ 2.4K</span>
+            <span>💬 182</span>
+            <span>↗️ Share</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px 0;font-size:0.85rem;">
+          <span>📩 Messages</span>
+          <span style="background:#e63946;color:#fff;border-radius:10px;padding:2px 8px;font-weight:bold;">1</span>
+        </div>
+      </div>
+      <div class="bubble" style="margin-top:14px;align-self:flex-start;background:#fff;">I was a content creator. The internet saw a smiling guy. <strong>Nobody</strong> saw the boy behind the lens.</div>
+      <div class="sfx tr white">📸 SMILE...</div>
+    </div>
+  </div>
+
+  <div class="quote-card">Then on the <span style="color:#ffd60a;">20th of February, 2026</span>, the universe finally cracked open.<br/><span style="color:#ff5d8f;">Cheesecake</span> walked in. Through a DM.</div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 2 — A DM, A SPARK                                                -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER TWO</div>
+  <h2 class="chapter-title">A DM, A SPARK</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-ig full" style="grid-column:1/-1;">
+      <div class="phone-mock">
+        <div class="top">
+          <div class="avatar">
+            <div class="avatar-inner">
+              <!-- mini her in IG circle -->
+              <svg viewBox="0 0 60 60" style="width:30px;height:30px;">
+                <circle cx="20" cy="14" r="6" fill="#3a2418"/>
+                <circle cx="30" cy="10" r="7" fill="#3a2418"/>
+                <circle cx="40" cy="14" r="6" fill="#3a2418"/>
+                <circle cx="42" cy="22" r="5" fill="#3a2418"/>
+                <circle cx="18" cy="22" r="5" fill="#3a2418"/>
+                <ellipse cx="30" cy="26" rx="12" ry="13" fill="#ffd9b8" stroke="#000" stroke-width="1"/>
+                <circle cx="26" cy="27" r="2" fill="#000"/>
+                <circle cx="34" cy="27" r="2" fill="#000"/>
+                <path d="M 27 32 Q 30 34 33 32" stroke="#000" stroke-width="1" fill="none"/>
+                <rect x="22" y="42" width="16" height="18" rx="2" fill="#ff5d8f"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div>her ✨</div>
+            <div style="font-size:0.75rem;color:#06d6a0;font-weight:normal;">● online now</div>
+          </div>
+        </div>
+        <div class="msg in">hii! love your reels 🥹 how are you?? 💕</div>
+        <div class="msg out">hi! i'm good, you?</div>
+        <div class="msg in">i'm so glad i messaged 😊 tell me about yourself!</div>
+        <div style="margin-top:6px;"><span class="typing">she's typing<span>.</span><span>.</span><span>.</span></span></div>
+      </div>
+      <div class="sfx tr pink" style="font-size:2.2rem;">PING!! 💗</div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-yellow tilt-l">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:1.9rem;text-align:center;line-height:1.15;color:#1a1a1a;text-shadow:3px 3px 0 #fff;margin:auto 0;">
+        CHEESECAKE<br/>CHANGED MY LIFE.<br/>
+        <span style="color:#e63946;font-size:0.85em;">for real. ⚡</span>
+      </div>
+      <div class="panel-narration"><strong>Eight days</strong> of messages. Eight days of remembering what it feels like to be <strong>alive</strong>.</div>
+      <div class="sfx br red">⚡ZAP!</div>
+    </div>
+
+    <div class="panel bg-sunset tilt-r">
+      <div class="scene" style="display:flex;align-items:flex-end;justify-content:space-around;flex:1;">
+        <!-- him with rose -->
+        <svg viewBox="0 0 100 140" style="width:90px;">
+          <ellipse cx="50" cy="40" rx="20" ry="22" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <path d="M 30 32 Q 30 18 50 16 Q 70 18 70 32 L 70 36 Q 60 30 50 30 Q 40 30 30 36 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <line x1="50" y1="16" x2="50" y2="30" stroke="#000" stroke-width="1.5"/>
+          <ellipse cx="43" cy="42" rx="2.5" ry="3" fill="#000"/>
+          <ellipse cx="57" cy="42" rx="2.5" ry="3" fill="#000"/>
+          <path d="M 44 52 Q 50 56 56 52" stroke="#000" stroke-width="1.5" fill="none"/>
+          <rect x="35" y="60" width="30" height="30" rx="4" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <!-- arm holding rose -->
+          <rect x="22" y="62" width="10" height="28" rx="5" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <!-- rose -->
+          <circle cx="22" cy="58" r="8" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <circle cx="22" cy="58" r="4" fill="#9d2030"/>
+          <path d="M 22 66 L 22 80" stroke="#06d6a0" stroke-width="2"/>
+          <path d="M 22 72 L 16 70" stroke="#06d6a0" stroke-width="2"/>
+          <rect x="38" y="90" width="10" height="28" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <rect x="52" y="90" width="10" height="28" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+        </svg>
+
+        <!-- her (happy) -->
+        <svg viewBox="0 0 100 140" style="width:90px;">
+          <circle cx="32" cy="22" r="7" fill="#3a2418"/>
+          <circle cx="44" cy="14" r="8" fill="#3a2418"/>
+          <circle cx="56" cy="13" r="8" fill="#3a2418"/>
+          <circle cx="68" cy="18" r="7" fill="#3a2418"/>
+          <circle cx="72" cy="32" r="7" fill="#3a2418"/>
+          <circle cx="28" cy="34" r="7" fill="#3a2418"/>
+          <ellipse cx="50" cy="38" rx="20" ry="22" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <path d="M 30 28 Q 50 18 70 28" fill="#3a2418"/>
+          <!-- crescent happy eyes -->
+          <path d="M 38 40 Q 42 36 46 40" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 54 40 Q 58 36 62 40" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="38" cy="46" r="2" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="62" cy="46" r="2" fill="#ff8fab" opacity="0.7"/>
+          <path d="M 42 50 Q 50 56 58 50" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="36" y="60" width="28" height="30" rx="4" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+          <path d="M 50 70 C 47 67, 43 69, 45 74 L 50 79 L 55 74 C 57 69, 53 67, 50 70 Z" fill="#fff"/>
+          <rect x="38" y="90" width="10" height="28" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <rect x="52" y="90" width="10" height="28" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <!-- floating hearts -->
+          <text x="20" y="20" font-size="14">💕</text>
+          <text x="78" y="26" font-size="12">💗</text>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;">
+        <div class="bubble shout" style="background:#ffd60a;">Will you<br/>be mine? 💕</div>
+        <div class="bubble shout right" style="background:#ff5d8f;color:#fff;transform:rotate(2deg);">YES!!!</div>
+      </div>
+      <div class="panel-narration"><strong>I proposed on 28 February 2026.</strong> We became <strong>us</strong>.</div>
+      <div class="sfx tl white">💗💗💗</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 3 — MY GODDESS                                                   -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER THREE</div>
+  <h2 class="chapter-title">MY GODDESS</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-lavender tilt-l">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:1.8rem;text-align:center;color:#fff;text-shadow:3px 3px 0 #1a1a1a;line-height:1.2;margin:auto 0;">
+        CHEESECAKE<br/>BROUGHT ME BACK<br/>FROM THE DEAD.
+      </div>
+      <div class="sfx br green" style="font-size:2.4rem;">✨ ALIVE ✨</div>
+    </div>
+
+    <div class="panel bg-rose tilt-r">
+      <div style="font-size:5rem;text-align:center;margin:auto 0;">🙏</div>
+      <div style="font-family:'Permanent Marker',cursive;font-size:1.6rem;text-align:center;color:#fff;text-shadow:2px 2px 0 #000;line-height:1.3;">
+        She is, actually,<br/><span style="color:#ffd60a;font-size:1.4em;">my Goddess.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-card">I don't have a religion.<br/><span style="color:#ffd60a;font-size:1.3em;">My religion is her.</span></div>
+
+  <div class="panel-row">
+    <div class="panel bg-night full" style="grid-column:1/-1;min-height:240px;">
+      <!-- stars -->
+      <div style="position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 20%, #fff, transparent),radial-gradient(2px 2px at 30% 60%, #fff, transparent),radial-gradient(1px 1px at 60% 30%, #fff, transparent),radial-gradient(2px 2px at 80% 70%, #fff, transparent),radial-gradient(1px 1px at 90% 40%, #fff, transparent),radial-gradient(2px 2px at 50% 80%, #fff, transparent);background-size:300px 300px;opacity:0.8;z-index:1;"></div>
+      <div style="font-family:'Patrick Hand',cursive;font-size:1.4rem;text-align:center;color:#fff;line-height:1.5;margin:auto 0;position:relative;z-index:2;max-width:600px;margin:auto;">
+        Some people pray to skies.<br/>
+        Some people pray to books.<br/>
+        I just say <strong style="color:#ffd60a;font-family:'Permanent Marker';">her name</strong> and I feel<br/>everything I need to feel.
+      </div>
+      <div class="sfx tr white">🌙✨</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 4 — STARS, TEARS & LAUGHTER                                      -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER FOUR</div>
+  <h2 class="chapter-title">STARS, TEARS &amp; LAUGHTER</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-blue tilt-l">
+      <div class="char-wrap scene">
+        <svg viewBox="0 0 140 140" style="max-width:170px;">
+          <!-- terrace railing -->
+          <rect x="0" y="110" width="140" height="30" fill="#8b6f47" stroke="#000" stroke-width="2"/>
+          <rect x="10" y="80" width="6" height="35" fill="#8b6f47" stroke="#000" stroke-width="1.5"/>
+          <rect x="124" y="80" width="6" height="35" fill="#8b6f47" stroke="#000" stroke-width="1.5"/>
+          <rect x="5" y="80" width="130" height="5" fill="#8b6f47" stroke="#000" stroke-width="1.5"/>
+          <!-- him sitting, knees up, crying -->
+          <ellipse cx="70" cy="50" rx="16" ry="18" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <path d="M 54 42 Q 54 30 70 28 Q 86 30 86 42 Q 78 38 70 38 Q 62 38 54 42 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <line x1="70" y1="28" x2="70" y2="38" stroke="#000" stroke-width="1.5"/>
+          <!-- sad eyes with tears -->
+          <ellipse cx="64" cy="50" rx="2" ry="2.5" fill="#000"/>
+          <ellipse cx="76" cy="50" rx="2" ry="2.5" fill="#000"/>
+          <path d="M 64 54 Q 62 60 64 64" stroke="#4cc9f0" stroke-width="2" fill="none"/>
+          <path d="M 76 54 Q 78 60 76 64" stroke="#4cc9f0" stroke-width="2" fill="none"/>
+          <path d="M 65 62 Q 70 60 75 62" stroke="#000" stroke-width="1.5" fill="none"/>
+          <!-- body hugging knees -->
+          <rect x="56" y="66" width="28" height="22" rx="4" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <!-- knees up -->
+          <ellipse cx="70" cy="92" rx="22" ry="14" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <!-- arms around knees -->
+          <path d="M 48 75 Q 40 86 50 100 L 90 100 Q 100 86 92 75" stroke="#000" stroke-width="2" fill="#e8c39e"/>
+        </svg>
+      </div>
+      <div class="bubble thought">I got into my <strong>dream</strong> business school...<br/>but the funds.<br/>The funds aren't there.</div>
+      <div class="panel-narration">I was sitting on the terrace of my house, <strong>crying</strong>. I got into my favourite business school but couldn't go because of <strong>funds</strong>.</div>
+    </div>
+
+    <div class="panel bg-mint tilt-r">
+      <div style="font-size:5rem;text-align:center;margin:auto 0;">💕</div>
+      <div class="bubble" style="align-self:center;background:#fff;">It's okay.<br/>You'll build something <strong>even bigger</strong>.</div>
+      <div class="sfx br green" style="font-size:2rem;">SUPPORT!</div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-night tilt-l">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(1px 1px at 15% 25%, #fff, transparent),radial-gradient(2px 2px at 75% 35%, #ffd60a, transparent),radial-gradient(1px 1px at 35% 70%, #fff, transparent),radial-gradient(2px 2px at 85% 75%, #fff, transparent),radial-gradient(3px 3px at 50% 45%, #ffd60a, transparent);background-size:200px 200px;opacity:0.9;z-index:1;"></div>
+      <div style="font-size:3.5rem;text-align:center;position:relative;z-index:2;margin-top:auto;">🌙⭐</div>
+      <div class="bubble" style="align-self:center;background:#fff;color:#1a1a1a;position:relative;z-index:2;margin-top:14px;">Can you see that <strong>star</strong>? The bright one?<br/><strong>That's us</strong>, I think.</div>
+      <div class="panel-narration" style="position:relative;z-index:2;">We talked at night, watching stars together. Me on my <strong>terrace</strong>, Cheesecake on her <strong>balcony</strong>. Same sky. Same heart.</div>
+    </div>
+
+    <div class="panel bg-yellow tilt-r">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:clamp(2.5rem, 6vw, 4.5rem);text-align:center;color:#e63946;text-shadow:5px 5px 0 #000;letter-spacing:3px;line-height:1;margin:auto 0;transform:rotate(-3deg);">
+        HAHAHA!
+      </div>
+      <div class="sfx tl pink" style="font-size:1.8rem;">LOL!</div>
+      <div class="sfx br" style="color:#e63946;font-size:1.8rem;">😆😂</div>
+      <div class="panel-narration">Cheesecake supported me when I cried. I supported her when she cried. And in between, we <strong>laughed</strong>. A lot.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 5 — HOLI                                                         -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER FIVE</div>
+  <h2 class="chapter-title">HOLI • 5 MARCH</h2>
+  <p style="text-align:center;font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700;margin-top:-24px;margin-bottom:30px;color:#e63946;">our first video call ☎️ the day i finally saw her face</p>
+
+  <div class="panel-row">
+    <div class="panel bg-holi full" style="grid-column:1/-1;min-height:380px;">
+      <!-- Holi color splotches -->
+      <div style="position:absolute;top:14px;left:30px;width:42px;height:42px;background:#ff5d8f;border-radius:50%;opacity:0.85;border:3px solid #000;"></div>
+      <div style="position:absolute;top:40px;right:50px;width:36px;height:36px;background:#06d6a0;border-radius:50%;opacity:0.85;border:3px solid #000;"></div>
+      <div style="position:absolute;bottom:80px;left:50px;width:30px;height:30px;background:#ffd60a;border-radius:50%;opacity:0.85;border:3px solid #000;"></div>
+      <div style="position:absolute;bottom:30px;right:30px;width:48px;height:48px;background:#4cc9f0;border-radius:50%;opacity:0.85;border:3px solid #000;"></div>
+      <div style="position:absolute;top:120px;left:14px;width:24px;height:24px;background:#9d4edd;border-radius:50%;opacity:0.85;border:2px solid #000;"></div>
+      <div style="position:absolute;top:80px;right:20px;width:28px;height:28px;background:#e63946;border-radius:50%;opacity:0.85;border:2px solid #000;"></div>
+      <div style="position:absolute;bottom:140px;right:140px;width:20px;height:20px;background:#ff9a76;border-radius:50%;opacity:0.85;border:2px solid #000;"></div>
+
+      <div class="video-call" style="position:relative;z-index:3;margin:auto;">
+        <div class="top-half">
+          <!-- her face -->
+          <svg viewBox="0 0 80 80" style="width:80px;">
+            <circle cx="25" cy="18" r="6" fill="#3a2418"/>
+            <circle cx="40" cy="12" r="7" fill="#3a2418"/>
+            <circle cx="55" cy="18" r="6" fill="#3a2418"/>
+            <circle cx="58" cy="30" r="6" fill="#3a2418"/>
+            <circle cx="22" cy="30" r="6" fill="#3a2418"/>
+            <ellipse cx="40" cy="38" rx="18" ry="20" fill="#ffd9b8" stroke="#000" stroke-width="1.5"/>
+            <path d="M 22 28 Q 40 18 58 28" fill="#3a2418"/>
+            <path d="M 30 40 Q 33 36 36 40" stroke="#000" stroke-width="1.8" fill="none"/>
+            <path d="M 44 40 Q 47 36 50 40" stroke="#000" stroke-width="1.8" fill="none"/>
+            <circle cx="30" cy="46" r="2" fill="#ff8fab" opacity="0.7"/>
+            <circle cx="50" cy="46" r="2" fill="#ff8fab" opacity="0.7"/>
+            <path d="M 34 50 Q 40 56 46 50" stroke="#000" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div class="label">CHEESECAKE 🥰</div>
+        </div>
+        <div class="bottom-half">
+          <!-- him face -->
+          <svg viewBox="0 0 80 80" style="width:80px;">
+            <ellipse cx="40" cy="40" rx="18" ry="20" fill="#e8c39e" stroke="#000" stroke-width="1.5"/>
+            <path d="M 22 32 Q 22 18 40 16 Q 58 18 58 32 L 58 36 Q 50 32 40 32 Q 30 32 22 36 Z" fill="#1a1a1a" stroke="#000" stroke-width="1.5"/>
+            <line x1="40" y1="16" x2="40" y2="32" stroke="#000" stroke-width="1"/>
+            <ellipse cx="33" cy="42" rx="2.2" ry="2.5" fill="#000"/>
+            <ellipse cx="47" cy="42" rx="2.2" ry="2.5" fill="#000"/>
+            <path d="M 35 52 Q 40 56 45 52" stroke="#000" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div class="label">DAY-DAY 😍</div>
+        </div>
+      </div>
+
+      <div class="bubble" style="position:relative;z-index:4;align-self:center;background:#fff;margin-top:16px;font-size:1.1rem;">DAY-DAY!! it's actually you 🥺💕</div>
+
+      <div class="sfx tl" style="color:#e63946;font-size:2rem;top:30px;left:30px;">HAPPY HOLI!!</div>
+      <div class="sfx br purple" style="font-size:1.6rem;bottom:14px;right:14px;">🌈✨🌈</div>
+
+      <div class="panel-narration" style="position:relative;z-index:4;"><strong>5th March 2026. Holi.</strong> Our first video call. The world had <strong>color again</strong>. Literal and otherwise.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 6 — SHE BUILT 95%ILE                                             -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER SIX</div>
+  <h2 class="chapter-title">SHE BUILT 95%ILE</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-dawn tilt-l">
+      <div class="char-wrap scene">
+        <svg viewBox="0 0 140 140" style="max-width:170px;">
+          <!-- her with coffee, sleepy -->
+          <circle cx="50" cy="22" r="7" fill="#3a2418"/>
+          <circle cx="62" cy="14" r="8" fill="#3a2418"/>
+          <circle cx="76" cy="13" r="8" fill="#3a2418"/>
+          <circle cx="88" cy="20" r="7" fill="#3a2418"/>
+          <circle cx="92" cy="34" r="7" fill="#3a2418"/>
+          <circle cx="46" cy="36" r="7" fill="#3a2418"/>
+          <ellipse cx="70" cy="40" rx="20" ry="22" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <path d="M 50 30 Q 70 20 90 30" fill="#3a2418"/>
+          <!-- sleepy eyes -->
+          <path d="M 58 42 Q 62 44 66 42" stroke="#000" stroke-width="1.8" fill="none"/>
+          <path d="M 74 42 Q 78 44 82 42" stroke="#000" stroke-width="1.8" fill="none"/>
+          <circle cx="58" cy="48" r="2" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="82" cy="48" r="2" fill="#ff8fab" opacity="0.7"/>
+          <path d="M 62 52 Q 70 56 78 52" stroke="#000" stroke-width="1.5" fill="none"/>
+          <rect x="56" y="62" width="28" height="28" rx="4" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+          <!-- coffee mug -->
+          <rect x="20" y="60" width="22" height="22" rx="2" fill="#fff" stroke="#000" stroke-width="2"/>
+          <path d="M 42 64 Q 48 66 48 72 Q 48 78 42 78" stroke="#000" stroke-width="2" fill="none"/>
+          <rect x="22" y="62" width="18" height="3" fill="#8b4513"/>
+          <!-- steam -->
+          <path d="M 26 56 Q 28 50 26 46" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 56 Q 30 50 32 46" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- arm to mug -->
+          <rect x="40" y="68" width="18" height="8" fill="#ffd9b8" stroke="#000" stroke-width="1.5"/>
+          <!-- Zzz -->
+          <text x="100" y="50" font-family="Bangers" font-size="20" fill="#9d4edd" stroke="#000" stroke-width="0.5">Zzz</text>
+        </svg>
+      </div>
+      <div class="bubble">good morning day-day! ☀️<br/>did you sleep enough?<br/>have you eaten?</div>
+      <div class="sfx tr" style="color:#ffd60a;font-size:1.6rem;">🌅 6 AM</div>
+      <div class="panel-narration">She woke up <strong>with me</strong> in the morning. Ruined her sleep for me. <strong>Every single day.</strong></div>
+    </div>
+
+    <div class="panel bg-night tilt-r">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%, #fff, transparent),radial-gradient(2px 2px at 70% 20%, #fff, transparent),radial-gradient(1px 1px at 50% 60%, #fff, transparent);background-size:200px 200px;opacity:0.7;z-index:1;"></div>
+      <div class="char-wrap scene" style="position:relative;z-index:2;">
+        <svg viewBox="0 0 140 140" style="max-width:160px;">
+          <!-- her sleepy -->
+          <circle cx="50" cy="22" r="7" fill="#3a2418"/>
+          <circle cx="62" cy="14" r="8" fill="#3a2418"/>
+          <circle cx="76" cy="13" r="8" fill="#3a2418"/>
+          <circle cx="88" cy="20" r="7" fill="#3a2418"/>
+          <circle cx="92" cy="34" r="7" fill="#3a2418"/>
+          <circle cx="46" cy="36" r="7" fill="#3a2418"/>
+          <ellipse cx="70" cy="40" rx="20" ry="22" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <path d="M 50 30 Q 70 20 90 30" fill="#3a2418"/>
+          <!-- closed tired eyes -->
+          <path d="M 56 44 Q 60 42 64 44" stroke="#000" stroke-width="2" fill="none"/>
+          <path d="M 76 44 Q 80 42 84 44" stroke="#000" stroke-width="2" fill="none"/>
+          <circle cx="58" cy="48" r="2" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="82" cy="48" r="2" fill="#ff8fab" opacity="0.7"/>
+          <path d="M 64 54 Q 70 56 76 54" stroke="#000" stroke-width="1.5" fill="none"/>
+          <rect x="56" y="62" width="28" height="32" rx="4" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+          <text x="100" y="40" font-family="Bangers" font-size="18" fill="#fff" stroke="#000" stroke-width="0.5">Zzz</text>
+        </svg>
+      </div>
+      <div class="bubble" style="background:#fff;color:#1a1a1a;position:relative;z-index:2;">Study till 2am?<br/>I'll stay up with you.<br/><strong>I'm not going anywhere.</strong> 💕</div>
+      <div class="sfx tr white" style="font-size:1.5rem;">🌙 2 AM</div>
+      <div class="panel-narration" style="position:relative;z-index:2;">She slept late at night with me. Through every chapter, every breakdown. <strong>She was there.</strong></div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-yellow full" style="grid-column:1/-1;min-height:340px;">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:clamp(4rem, 14vw, 9rem);text-align:center;color:#e63946;text-shadow:6px 6px 0 #000;letter-spacing:3px;line-height:1;margin:auto 0;transform:rotate(-2deg);">
+        95%ILE!
+      </div>
+      <div style="font-family:'Bangers',cursive;font-size:1.6rem;letter-spacing:2px;text-align:center;color:#1a1a1a;margin-top:8px;">
+        Class 12 Boards. CRUSHED. 💪
+      </div>
+      <div class="sfx tl green" style="font-size:2rem;">🎉🎉🎉</div>
+      <div class="sfx br red" style="font-size:2.2rem;">YESSSS!!!</div>
+      <div class="panel-narration"><strong>I got 95 percentile in my 12th boards.</strong> It was <strong>ALL</strong> because of Cheesecake. Every percent. <strong>She carried me there.</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 7 — WHEN FAMILIES BECAME ONE                                     -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER SEVEN</div>
+  <h2 class="chapter-title">WHEN FAMILIES BECAME ONE</h2>
+
+  <div class="panel-row three">
+    <div class="panel bg-pink tilt-l">
+      <div style="font-size:3.5rem;text-align:center;margin:14px 0;">👩‍🦱💕👧</div>
+      <div class="bubble shout" style="align-self:center;background:#ffd60a;">MAMA!</div>
+      <div class="panel-narration">Cheesecake talked to <strong>my mum</strong> and called her <strong>Mama</strong>. Never auntie.</div>
+    </div>
+
+    <div class="panel bg-blue tilt-r">
+      <div style="font-size:3.5rem;text-align:center;margin:14px 0;">👨💕👧</div>
+      <div class="bubble shout" style="align-self:center;background:#ffd60a;">PAPA!</div>
+      <div class="panel-narration">She talked to <strong>my father</strong>. Papa. Family from the <strong>very first hello</strong>.</div>
+    </div>
+
+    <div class="panel bg-mint tilt-l">
+      <div style="font-size:3.5rem;text-align:center;margin:14px 0;">👦💕👩</div>
+      <div class="bubble shout" style="align-self:center;background:#ffd60a;">MAMA!</div>
+      <div class="panel-narration">For now I still call her mum "auntie". But in my heart she's <strong>Mama</strong>. And one day soon, that's exactly what I'll call her.</div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-lavender tilt-r">
+      <div style="font-size:2.6rem;text-align:center;margin:14px 0;">👦👧👶 ↕️ 👧👦👦</div>
+      <div class="bubble" style="align-self:center;background:#fff;">Her sibs love me.<br/>My sibs love her.<br/>They love us. We love them.<br/><strong>We're already family.</strong> 💖</div>
+      <div class="sfx tr white" style="font-size:1.6rem;">FAM!</div>
+    </div>
+
+    <div class="panel bg-rose tilt-l">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:2rem;text-align:center;color:#fff;text-shadow:3px 3px 0 #000;letter-spacing:1px;line-height:1.2;margin:auto 0;">
+        OUR FAMILY<br/>IS EACH OTHER. 🏠💕
+      </div>
+      <div class="panel-narration">Two homes, <strong>one heartbeat</strong>. Two last names, <strong>one future</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 8 — WHO SHE IS                                                   -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER EIGHT</div>
+  <h2 class="chapter-title">WHO SHE IS</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-pink full" style="grid-column:1/-1;min-height:420px;">
+      <div class="char-wrap scene">
+        <!-- her hero pose -->
+        <svg viewBox="0 0 160 200" style="max-width:200px;">
+          <!-- sparkles around -->
+          <text x="10" y="30" font-size="22">✨</text>
+          <text x="135" y="40" font-size="22">✨</text>
+          <text x="20" y="100" font-size="18">⭐</text>
+          <text x="140" y="100" font-size="18">⭐</text>
+          <text x="5" y="170" font-size="20">✨</text>
+          <text x="140" y="170" font-size="20">✨</text>
+
+          <!-- curls -->
+          <circle cx="58" cy="48" r="8" fill="#3a2418"/>
+          <circle cx="70" cy="38" r="9" fill="#3a2418"/>
+          <circle cx="84" cy="36" r="10" fill="#3a2418"/>
+          <circle cx="98" cy="38" r="9" fill="#3a2418"/>
+          <circle cx="108" cy="48" r="8" fill="#3a2418"/>
+          <circle cx="114" cy="62" r="8" fill="#3a2418"/>
+          <circle cx="52" cy="62" r="8" fill="#3a2418"/>
+          <ellipse cx="83" cy="68" rx="24" ry="26" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <path d="M 62 56 Q 83 44 104 56" fill="#3a2418"/>
+          <!-- big sparkly eyes -->
+          <ellipse cx="73" cy="68" rx="5.5" ry="6.5" fill="#000"/>
+          <ellipse cx="93" cy="68" rx="5.5" ry="6.5" fill="#000"/>
+          <circle cx="74" cy="66" r="2" fill="#fff"/>
+          <circle cx="94" cy="66" r="2" fill="#fff"/>
+          <circle cx="72" cy="70" r="1" fill="#fff"/>
+          <circle cx="92" cy="70" r="1" fill="#fff"/>
+          <!-- lashes -->
+          <path d="M 68 62 L 66 60 M 72 60 L 71 58 M 76 61 L 76 58" stroke="#000" stroke-width="1.2" fill="none"/>
+          <path d="M 90 61 L 90 58 M 94 60 L 95 58 M 98 62 L 100 60" stroke="#000" stroke-width="1.2" fill="none"/>
+          <!-- cheeks & smile -->
+          <circle cx="68" cy="76" r="3" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="98" cy="76" r="3" fill="#ff8fab" opacity="0.7"/>
+          <path d="M 75 80 Q 83 86 91 80" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- ARMS UP V -->
+          <rect x="40" y="94" width="12" height="40" rx="6" fill="#ffd9b8" stroke="#000" stroke-width="2" transform="rotate(-30 46 114)"/>
+          <rect x="114" y="94" width="12" height="40" rx="6" fill="#ffd9b8" stroke="#000" stroke-width="2" transform="rotate(30 120 114)"/>
+          <!-- body -->
+          <rect x="65" y="94" width="36" height="40" rx="5" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+          <path d="M 83 108 C 79 104, 73 106, 76 113 L 83 120 L 90 113 C 93 106, 87 104, 83 108 Z" fill="#fff"/>
+          <!-- bracelet -->
+          <ellipse cx="46" cy="80" rx="7" ry="3" fill="#ffd60a" stroke="#000" stroke-width="1.5" transform="rotate(-30 46 80)"/>
+          <!-- legs -->
+          <rect x="68" y="134" width="12" height="42" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <rect x="86" y="134" width="12" height="42" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <ellipse cx="74" cy="180" rx="7" ry="3.5" fill="#1a1a1a"/>
+          <ellipse cx="92" cy="180" rx="7" ry="3.5" fill="#1a1a1a"/>
+        </svg>
+      </div>
+
+      <div class="trait-bubbles">
+        <span class="trait yel">AMBITIOUS 🎯</span>
+        <span class="trait cy">PASSIONATE 🔥</span>
+        <span class="trait gr">AWESOME ⭐</span>
+        <span class="trait pk">THE BESTEST 💖</span>
+      </div>
+      <div class="sfx tr red" style="font-size:2rem;">★ STAR ★</div>
+      <div class="panel-narration">Cheesecake is <strong>the bestest</strong>. Ambitious. Passionate. Awesome. She should <strong>NEVER</strong> undermine herself. Not once.</div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-cream full" style="grid-column:1/-1;">
+      <div class="char-sheet">
+        <h4>📋 OUR HEROINE: CHEESECAKE</h4>
+        <div>• Curly hair (the <strong style="color:#e63946;">cutest</strong> curls)</div>
+        <div>• Big BIG eyes ✨</div>
+        <div>• A face that <strong style="color:#e63946;">breaks</strong> me</div>
+        <div>• Smile = <strong style="color:#e63946;">entire universe</strong></div>
+        <div>• Heart 10× her body size</div>
+
+        <h4>📋 OUR HERO: DAY-DAY</h4>
+        <div>• Middle-parted straight hair</div>
+        <div>• Decent physique</div>
+        <div>• Content creator 🎥</div>
+        <div>• Chibi mode for max cuteness 😎</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 9 — THE PROMISE                                                  -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER NINE</div>
+  <h2 class="chapter-title">THE PROMISE</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-sunset full" style="grid-column:1/-1;min-height:380px;">
+      <div class="char-wrap scene">
+        <svg viewBox="0 0 180 200" style="max-width:230px;">
+          <!-- him on one knee -->
+          <!-- head -->
+          <ellipse cx="80" cy="50" rx="20" ry="22" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <path d="M 60 42 Q 60 28 80 26 Q 100 28 100 42 L 100 46 Q 90 40 80 40 Q 70 40 60 46 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <line x1="80" y1="26" x2="80" y2="40" stroke="#000" stroke-width="1.5"/>
+          <ellipse cx="73" cy="52" rx="2.5" ry="3" fill="#000"/>
+          <ellipse cx="87" cy="52" rx="2.5" ry="3" fill="#000"/>
+          <path d="M 74 62 Q 80 66 86 62" stroke="#000" stroke-width="1.5" fill="none"/>
+          <!-- body -->
+          <rect x="62" y="70" width="36" height="34" rx="4" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <!-- camera -->
+          <rect x="74" y="82" width="12" height="8" rx="1" fill="#fff" stroke="#000" stroke-width="1.2"/>
+          <circle cx="80" cy="86" r="2.5" fill="#1a1a1a"/>
+          <!-- arms - one holding ring box up -->
+          <rect x="50" y="74" width="12" height="28" rx="6" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <rect x="100" y="68" width="12" height="32" rx="6" fill="#e8c39e" stroke="#000" stroke-width="2" transform="rotate(-30 106 84)"/>
+          <!-- ring box -->
+          <rect x="116" y="46" width="34" height="24" rx="3" fill="#9d4edd" stroke="#000" stroke-width="2.5"/>
+          <rect x="116" y="46" width="34" height="8" fill="#7b3bc9" stroke="#000" stroke-width="1.5"/>
+          <!-- ring -->
+          <circle cx="133" cy="60" r="6" fill="none" stroke="#ffd60a" stroke-width="3"/>
+          <polygon points="133,52 130,56 136,56" fill="#fff" stroke="#000" stroke-width="1"/>
+          <!-- bracelet -->
+          <ellipse cx="106" cy="98" rx="5" ry="2.5" fill="#ffd60a" stroke="#000" stroke-width="1.5"/>
+          <circle cx="106" cy="98" r="1.2" fill="#e63946"/>
+          <!-- one knee bent down -->
+          <rect x="64" y="104" width="14" height="34" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <rect x="82" y="104" width="14" height="60" fill="#1a1a1a" stroke="#000" stroke-width="2" transform="rotate(50 89 134)"/>
+          <ellipse cx="68" cy="142" rx="8" ry="4" fill="#3a2418"/>
+        </svg>
+      </div>
+      <div class="bubble shout" style="align-self:center;background:#ffd60a;font-size:1.6rem;transform:rotate(-3deg);">MARRY ME ON 14 APRIL 2034? 💍</div>
+      <div class="sfx tr" style="color:#ffd60a;font-size:2.4rem;">💍✨</div>
+      <div class="panel-narration"><strong>I proposed again.</strong> Not for the relationship this time. For the <strong>rest of our lives</strong>.</div>
+    </div>
+  </div>
+
+  <div class="save-date">
+    <span class="rings l">💍</span>
+    <span class="rings r">💍</span>
+    <h3>SAVE THE DATE</h3>
+    <div class="date">14 • 04 • 2034</div>
+    <div class="subtitle">Until then, every day is a vow.<br/>Every call, a wedding rehearsal.<br/>Every "I love you", a forever in disguise.</div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 10 — SMALL THINGS, BIGGEST LOVE                                  -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER TEN</div>
+  <h2 class="chapter-title">SMALL THINGS,<br/>BIGGEST LOVE</h2>
+
+  <div class="panel-row three">
+    <div class="panel bg-yellow tilt-l">
+      <div style="font-size:3rem;text-align:center;margin:14px 0;">📞💤</div>
+      <div style="font-family:'Bangers',cursive;font-size:1.4rem;text-align:center;letter-spacing:1.5px;color:#1a1a1a;">
+        We sleep on calls<br/>together.
+      </div>
+      <div class="panel-narration">Phones on. Hearts on. <strong>No goodnight is final.</strong></div>
+    </div>
+
+    <div class="panel bg-pink tilt-r">
+      <div style="font-size:3rem;text-align:center;margin:14px 0;">🥚🎁🍫</div>
+      <div style="font-family:'Bangers',cursive;font-size:1.4rem;text-align:center;letter-spacing:1.5px;color:#1a1a1a;">
+        Kinder Joys.<br/>Surprises. Love.
+      </div>
+      <div class="panel-narration">She sends me gifts. <strong>Little things</strong> that mean <strong>everything</strong>.</div>
+    </div>
+
+    <div class="panel bg-mint tilt-l">
+      <div class="char-wrap scene">
+        <!-- yellow bracelet with red gem -->
+        <svg viewBox="0 0 140 100" style="max-width:170px;">
+          <ellipse cx="70" cy="50" rx="50" ry="38" fill="none" stroke="#ffd60a" stroke-width="14"/>
+          <ellipse cx="70" cy="50" rx="50" ry="38" fill="none" stroke="#000" stroke-width="2"/>
+          <ellipse cx="70" cy="50" rx="36" ry="26" fill="none" stroke="#000" stroke-width="1.5"/>
+          <!-- gem -->
+          <polygon points="70,30 60,38 65,48 75,48 80,38" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <polygon points="70,30 65,48 75,48" fill="#ff8a9b"/>
+          <!-- sparkles -->
+          <text x="20" y="20" font-size="14">✨</text>
+          <text x="110" y="20" font-size="14">✨</text>
+          <text x="20" y="90" font-size="14">⭐</text>
+          <text x="110" y="90" font-size="14">⭐</text>
+        </svg>
+      </div>
+      <div style="font-family:'Bangers',cursive;font-size:1.3rem;text-align:center;letter-spacing:1.5px;color:#1a1a1a;">
+        On my wrist.<br/>Every. single. day.
+      </div>
+      <div class="panel-narration">The bracelet Cheesecake gave me. <strong>I'll wear it till my grave.</strong></div>
+    </div>
+  </div>
+
+  <div class="quote-card cream">Our dreams align.<br/>Our lives align.<br/><span style="color:#e63946;">We don't fit together. We ARE together.</span></div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 11 — NEW YORK • TIMES SQUARE                                     -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER ELEVEN</div>
+  <h2 class="chapter-title">NEW YORK<br/><span style="font-size:0.55em;color:#e63946;">• TIMES SQUARE •</span></h2>
+
+  <div class="panel-row">
+    <div class="panel bg-night full" style="grid-column:1/-1;min-height:480px;">
+      <div class="nyc-scene" style="margin:8px 0;">
+        <!-- stars -->
+        <div style="position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 10%, #fff, transparent),radial-gradient(2px 2px at 30% 15%, #ffd60a, transparent),radial-gradient(1px 1px at 60% 8%, #fff, transparent),radial-gradient(2px 2px at 85% 12%, #fff, transparent),radial-gradient(1px 1px at 45% 5%, #fff, transparent);background-size:300px 300px;opacity:0.9;"></div>
+
+        <!-- skyline as SVG -->
+        <svg viewBox="0 0 600 280" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:100%;">
+          <!-- building 1 -->
+          <rect x="10" y="120" width="50" height="160" fill="#1a1a2e" stroke="#000" stroke-width="2"/>
+          <rect x="16" y="130" width="6" height="6" fill="#ffd60a"/>
+          <rect x="28" y="130" width="6" height="6" fill="#ffd60a"/>
+          <rect x="40" y="130" width="6" height="6" fill="#fff"/>
+          <rect x="16" y="145" width="6" height="6" fill="#ffd60a"/>
+          <rect x="40" y="145" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="28" y="160" width="6" height="6" fill="#ffd60a"/>
+          <rect x="16" y="175" width="6" height="6" fill="#fff"/>
+          <rect x="40" y="175" width="6" height="6" fill="#ffd60a"/>
+          <rect x="16" y="190" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="28" y="190" width="6" height="6" fill="#ffd60a"/>
+          <rect x="40" y="205" width="6" height="6" fill="#4cc9f0"/>
+          <rect x="16" y="220" width="6" height="6" fill="#ffd60a"/>
+
+          <!-- building 2 (tall) -->
+          <rect x="70" y="60" width="40" height="220" fill="#16213e" stroke="#000" stroke-width="2"/>
+          <polygon points="70,60 90,40 110,60" fill="#16213e" stroke="#000" stroke-width="2"/>
+          <rect x="76" y="70" width="5" height="5" fill="#ffd60a"/>
+          <rect x="86" y="70" width="5" height="5" fill="#fff"/>
+          <rect x="96" y="70" width="5" height="5" fill="#ffd60a"/>
+          <rect x="76" y="85" width="5" height="5" fill="#ff5d8f"/>
+          <rect x="96" y="85" width="5" height="5" fill="#ffd60a"/>
+          <rect x="86" y="100" width="5" height="5" fill="#ffd60a"/>
+          <rect x="76" y="115" width="5" height="5" fill="#fff"/>
+          <rect x="96" y="115" width="5" height="5" fill="#ff5d8f"/>
+          <rect x="86" y="130" width="5" height="5" fill="#ffd60a"/>
+          <rect x="76" y="145" width="5" height="5" fill="#ffd60a"/>
+          <rect x="96" y="160" width="5" height="5" fill="#4cc9f0"/>
+          <rect x="86" y="175" width="5" height="5" fill="#ffd60a"/>
+          <rect x="76" y="190" width="5" height="5" fill="#ff5d8f"/>
+          <rect x="96" y="205" width="5" height="5" fill="#fff"/>
+          <rect x="86" y="220" width="5" height="5" fill="#ffd60a"/>
+
+          <!-- building 3 -->
+          <rect x="120" y="100" width="60" height="180" fill="#0a0e3f" stroke="#000" stroke-width="2"/>
+          <rect x="128" y="112" width="7" height="7" fill="#ffd60a"/>
+          <rect x="142" y="112" width="7" height="7" fill="#fff"/>
+          <rect x="156" y="112" width="7" height="7" fill="#ffd60a"/>
+          <rect x="170" y="112" width="7" height="7" fill="#ff5d8f"/>
+          <rect x="128" y="130" width="7" height="7" fill="#ffd60a"/>
+          <rect x="156" y="130" width="7" height="7" fill="#ffd60a"/>
+          <rect x="142" y="148" width="7" height="7" fill="#fff"/>
+          <rect x="170" y="148" width="7" height="7" fill="#ffd60a"/>
+          <rect x="128" y="166" width="7" height="7" fill="#ff5d8f"/>
+          <rect x="156" y="166" width="7" height="7" fill="#ffd60a"/>
+          <rect x="142" y="184" width="7" height="7" fill="#ffd60a"/>
+          <rect x="170" y="184" width="7" height="7" fill="#4cc9f0"/>
+          <rect x="128" y="202" width="7" height="7" fill="#ffd60a"/>
+          <rect x="156" y="220" width="7" height="7" fill="#fff"/>
+
+          <!-- TIMES SQUARE BILLBOARD -->
+          <rect x="200" y="80" width="200" height="120" fill="#e63946" stroke="#000" stroke-width="3"/>
+          <rect x="205" y="85" width="190" height="110" fill="#ff5d8f" stroke="#000" stroke-width="1.5"/>
+          <text x="300" y="155" text-anchor="middle" font-family="Bowlby One SC, sans-serif" font-size="60" fill="#ffd60a" stroke="#000" stroke-width="2">US ♡</text>
+          <!-- billboard frame lights -->
+          <circle cx="210" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="230" cy="90" r="3" fill="#fff"/>
+          <circle cx="250" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="270" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="290" cy="90" r="3" fill="#fff"/>
+          <circle cx="310" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="330" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="350" cy="90" r="3" fill="#fff"/>
+          <circle cx="370" cy="90" r="3" fill="#ffd60a"/>
+          <circle cx="390" cy="90" r="3" fill="#ffd60a"/>
+
+          <!-- building behind billboard -->
+          <rect x="200" y="200" width="200" height="80" fill="#16213e" stroke="#000" stroke-width="2"/>
+          <rect x="210" y="210" width="6" height="6" fill="#ffd60a"/>
+          <rect x="230" y="210" width="6" height="6" fill="#ffd60a"/>
+          <rect x="250" y="210" width="6" height="6" fill="#fff"/>
+          <rect x="290" y="210" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="330" y="210" width="6" height="6" fill="#ffd60a"/>
+          <rect x="360" y="210" width="6" height="6" fill="#ffd60a"/>
+          <rect x="210" y="230" width="6" height="6" fill="#fff"/>
+          <rect x="250" y="230" width="6" height="6" fill="#ffd60a"/>
+          <rect x="290" y="230" width="6" height="6" fill="#ffd60a"/>
+          <rect x="330" y="250" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="360" y="250" width="6" height="6" fill="#ffd60a"/>
+
+          <!-- building 4 -->
+          <rect x="410" y="90" width="55" height="190" fill="#1a1a2e" stroke="#000" stroke-width="2"/>
+          <polygon points="410,90 437,70 465,90" fill="#1a1a2e" stroke="#000" stroke-width="2"/>
+          <rect x="418" y="102" width="6" height="6" fill="#ffd60a"/>
+          <rect x="432" y="102" width="6" height="6" fill="#fff"/>
+          <rect x="446" y="102" width="6" height="6" fill="#ffd60a"/>
+          <rect x="418" y="120" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="446" y="120" width="6" height="6" fill="#ffd60a"/>
+          <rect x="432" y="140" width="6" height="6" fill="#ffd60a"/>
+          <rect x="418" y="160" width="6" height="6" fill="#4cc9f0"/>
+          <rect x="446" y="160" width="6" height="6" fill="#ffd60a"/>
+          <rect x="432" y="180" width="6" height="6" fill="#fff"/>
+          <rect x="418" y="200" width="6" height="6" fill="#ffd60a"/>
+          <rect x="446" y="220" width="6" height="6" fill="#ffd60a"/>
+
+          <!-- building 5 -->
+          <rect x="475" y="130" width="55" height="150" fill="#0a0e3f" stroke="#000" stroke-width="2"/>
+          <rect x="485" y="140" width="6" height="6" fill="#ffd60a"/>
+          <rect x="500" y="140" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="515" y="140" width="6" height="6" fill="#ffd60a"/>
+          <rect x="485" y="158" width="6" height="6" fill="#fff"/>
+          <rect x="515" y="158" width="6" height="6" fill="#ffd60a"/>
+          <rect x="500" y="176" width="6" height="6" fill="#ffd60a"/>
+          <rect x="485" y="194" width="6" height="6" fill="#ffd60a"/>
+          <rect x="515" y="212" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="500" y="230" width="6" height="6" fill="#ffd60a"/>
+          <rect x="485" y="248" width="6" height="6" fill="#fff"/>
+
+          <!-- building 6 -->
+          <rect x="540" y="110" width="50" height="170" fill="#16213e" stroke="#000" stroke-width="2"/>
+          <rect x="548" y="122" width="6" height="6" fill="#ffd60a"/>
+          <rect x="562" y="122" width="6" height="6" fill="#fff"/>
+          <rect x="576" y="122" width="6" height="6" fill="#ffd60a"/>
+          <rect x="548" y="140" width="6" height="6" fill="#ff5d8f"/>
+          <rect x="576" y="140" width="6" height="6" fill="#ffd60a"/>
+          <rect x="562" y="158" width="6" height="6" fill="#ffd60a"/>
+          <rect x="548" y="176" width="6" height="6" fill="#ffd60a"/>
+          <rect x="576" y="194" width="6" height="6" fill="#4cc9f0"/>
+          <rect x="562" y="212" width="6" height="6" fill="#ffd60a"/>
+          <rect x="548" y="230" width="6" height="6" fill="#fff"/>
+        </svg>
+      </div>
+
+      <!-- chibis side by side holding hands -->
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:10px;position:relative;z-index:3;">
+        <svg viewBox="0 0 100 140" style="width:110px;">
+          <circle cx="30" cy="22" r="9" fill="#3a2418"/>
+          <circle cx="42" cy="14" r="9" fill="#3a2418"/>
+          <circle cx="55" cy="13" r="10" fill="#3a2418"/>
+          <circle cx="68" cy="18" r="9" fill="#3a2418"/>
+          <circle cx="74" cy="32" r="8" fill="#3a2418"/>
+          <circle cx="26" cy="36" r="8" fill="#3a2418"/>
+          <ellipse cx="50" cy="38" rx="20" ry="22" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <path d="M 30 28 Q 50 18 70 28" fill="#3a2418"/>
+          <ellipse cx="42" cy="40" rx="4" ry="5" fill="#000"/>
+          <ellipse cx="58" cy="40" rx="4" ry="5" fill="#000"/>
+          <circle cx="43" cy="38" r="1.4" fill="#fff"/>
+          <circle cx="59" cy="38" r="1.4" fill="#fff"/>
+          <circle cx="38" cy="46" r="2.5" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="62" cy="46" r="2.5" fill="#ff8fab" opacity="0.7"/>
+          <path d="M 45 50 Q 50 54 55 50" stroke="#000" stroke-width="1.5" fill="none"/>
+          <rect x="36" y="60" width="28" height="32" rx="4" fill="#ff5d8f" stroke="#000" stroke-width="2"/>
+          <path d="M 50 72 C 47 69, 43 71, 45 76 L 50 81 L 55 76 C 57 71, 53 69, 50 72 Z" fill="#fff"/>
+          <rect x="62" y="62" width="10" height="22" rx="5" fill="#ffd9b8" stroke="#000" stroke-width="2"/>
+          <ellipse cx="68" cy="82" rx="6" ry="2.5" fill="#ffd60a" stroke="#000" stroke-width="1.5"/>
+          <rect x="38" y="92" width="10" height="32" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <rect x="52" y="92" width="10" height="32" fill="#4361ee" stroke="#000" stroke-width="2"/>
+          <ellipse cx="43" cy="128" rx="6" ry="3" fill="#1a1a1a"/>
+          <ellipse cx="57" cy="128" rx="6" ry="3" fill="#1a1a1a"/>
+        </svg>
+
+        <div style="font-size:2rem;align-self:center;padding:0 4px;">🤝</div>
+
+        <svg viewBox="0 0 100 140" style="width:110px;">
+          <ellipse cx="50" cy="40" rx="20" ry="22" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <path d="M 30 32 Q 30 18 50 16 Q 70 18 70 32 L 70 36 Q 60 30 50 30 Q 40 30 30 36 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <line x1="50" y1="16" x2="50" y2="30" stroke="#000" stroke-width="1.5"/>
+          <ellipse cx="43" cy="42" rx="2.5" ry="3" fill="#000"/>
+          <ellipse cx="57" cy="42" rx="2.5" ry="3" fill="#000"/>
+          <path d="M 44 52 Q 50 56 56 52" stroke="#000" stroke-width="1.5" fill="none"/>
+          <rect x="35" y="60" width="30" height="30" rx="4" fill="#e63946" stroke="#000" stroke-width="2"/>
+          <rect x="44" y="72" width="12" height="8" rx="1" fill="#fff" stroke="#000" stroke-width="1.2"/>
+          <circle cx="50" cy="76" r="2.5" fill="#1a1a1a"/>
+          <rect x="27" y="62" width="10" height="22" rx="5" fill="#e8c39e" stroke="#000" stroke-width="2"/>
+          <ellipse cx="32" cy="82" rx="6" ry="2.5" fill="#ffd60a" stroke="#000" stroke-width="1.5"/>
+          <circle cx="32" cy="82" r="1.3" fill="#e63946"/>
+          <rect x="37" y="90" width="11" height="32" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <rect x="52" y="90" width="11" height="32" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+          <ellipse cx="42.5" cy="126" rx="6" ry="3" fill="#3a2418"/>
+          <ellipse cx="57.5" cy="126" rx="6" ry="3" fill="#3a2418"/>
+        </svg>
+      </div>
+
+      <div class="sfx tl" style="color:#ffd60a;font-size:2rem;">NYC! 🗽</div>
+      <div class="panel-narration"><strong>Times Square. New York City.</strong> An apartment we'll fight about furniture in. Cabs we'll miss. Coffee we'll order wrong. <strong>A whole life. Together, loud, ours.</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="heart">💖</span><span class="line"></span></div>
+
+<!-- =================================================================== -->
+<!-- CH 12 — SHE IS EVERYTHING                                           -->
+<!-- =================================================================== -->
+<section class="page">
+  <div class="chapter-label">CHAPTER TWELVE</div>
+  <h2 class="chapter-title">SHE IS EVERYTHING</h2>
+
+  <div class="panel-row">
+    <div class="panel bg-night full" style="grid-column:1/-1;">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(2px 2px at 15% 25%, #ffd60a, transparent),radial-gradient(1px 1px at 35% 65%, #fff, transparent),radial-gradient(2px 2px at 70% 35%, #ffd60a, transparent),radial-gradient(1px 1px at 85% 75%, #fff, transparent);background-size:200px 200px;opacity:0.9;z-index:1;"></div>
+      <div style="position:relative;z-index:2;">
+        <div style="font-family:'Bowlby One SC',sans-serif;font-size:clamp(1.8rem, 4vw, 2.6rem);text-align:center;color:#ffd60a;text-shadow:3px 3px 0 #000;letter-spacing:4px;margin-bottom:20px;">
+          ★ THE DECLARATIONS ★
+        </div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:1.3rem;text-align:center;color:#fff;line-height:1.6;">
+          I love Cheesecake <strong style="color:#ff5d8f;">more than my life</strong>.<br/>
+          I could <strong style="color:#e63946;">die for her</strong>. But I won't.<br/>
+          <span style="font-style:italic;opacity:0.85;">That's the cowardly way out.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-row">
+    <div class="panel bg-sunset tilt-l">
+      <div style="font-family:'Bowlby One SC',sans-serif;font-size:1.7rem;text-align:center;color:#fff;text-shadow:3px 3px 0 #000;line-height:1.3;margin:auto 0;">
+        So instead,<br/>
+        I will become<br/>
+        <span style="color:#ffd60a;font-size:1.3em;">MY BESTEST<br/>VERSION</span><br/>
+        for her.
+      </div>
+      <div class="panel-narration"><strong>Dying for someone is easy.</strong> Becoming worthy of her, every single day, <strong>that's the real love story.</strong></div>
+    </div>
+
+    <div class="panel bg-rose tilt-r">
+      <div style="font-family:'Permanent Marker',cursive;font-size:1.5rem;text-align:center;color:#fff;text-shadow:2px 2px 0 #000;line-height:1.5;margin:auto 0;">
+        Cheesecake is my <span style="color:#ffd60a;">wife</span>.<br/>
+        She is my <span style="color:#ffd60a;">relation</span>.<br/>
+        She is my <span style="color:#ffd60a;">everything</span>.<br/>
+        <br/>
+        <span style="font-size:1.3em;">My world doesn't exist without her.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-card">Everything belongs to <span style="color:#ff5d8f;">her</span>.<br/><span style="color:#ffd60a;font-size:0.85em;">My body. My soul. My future.</span><br/><span style="color:#ff5d8f;font-size:1.2em;">All of it. Hers.</span></div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FINAL PAGE                                                          -->
+<!-- =================================================================== -->
+<section class="page final-page">
+  <div class="stars"></div>
+
+  <h1 class="final-title">HAPPY<br/>3 MONTHS ✨</h1>
+
+  <p class="final-text">
+    Three months ago, on the <strong style="color:#ffd60a;">20th of February</strong>, the universe quietly slid you into my DMs.<br/><br/>
+    Three months later, I still can't believe it said <strong style="color:#ffd60a;">yes</strong> when I asked to keep you <strong style="color:#ff5d8f;">forever</strong>.<br/><br/>
+    <span style="font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;color:#ffd60a;">my cheesecake, my whole world.</span>
+  </p>
+
+  <div class="final-quote">
+    You are my <span style="color:#fff;">goddess</span>.<br/>
+    You are my <span style="color:#fff;">religion</span>.<br/>
+    You are my <span style="color:#fff;">home</span>.
+  </div>
+
+  <p class="final-text" style="font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700;">
+    From <strong style="color:#ffd60a;">20 Feb 2026</strong> →<br/>
+    through <strong style="color:#ffd60a;">14 April 2034</strong> →<br/>
+    and every minute after.<br/>
+    <span style="color:#ff5d8f;">The story continues.</span>
+  </p>
+
+  <div class="final-signature">yours always, ♡<br/><span style="font-size:0.75em;">your day-day</span></div>
+
+  <div class="final-footer">[ end of vol. 1 • turn the page for volume 2 ]</div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SCRIPTS                                                             -->
+<!-- =================================================================== -->
+<script>
+  // ===== Floating Hearts =====
+  const heartEmojis = ['💖', '💕', '💗', '♡', '✨', '🌸'];
+  const heartContainer = document.getElementById('hearts');
+
+  function spawnHeart() {
+    if (document.body.classList.contains('pdf-mode')) return;
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+    const dur = 7 + Math.random() * 6;
+    h.style.animationDuration = dur + 's';
+    h.style.animationDelay = '0s';
+    heartContainer.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }
+  setInterval(spawnHeart, 900);
+  for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 300);
+
+  // ===== Scroll Fade-in =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.panel, .quote-card, .save-date').forEach(el => observer.observe(el));
+
+  // ===== PDF Export =====
+  const pdfBtn = document.getElementById('pdfBtn');
+  pdfBtn.addEventListener('click', async () => {
+    const { jsPDF } = window.jspdf;
+    const pages = document.querySelectorAll('.page');
+    const originalText = pdfBtn.textContent;
+    pdfBtn.disabled = true;
+    document.body.classList.add('pdf-mode');
+
+    // small wait for layout to settle
+    await new Promise(r => setTimeout(r, 200));
+
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    try {
+      for (let i = 0; i < pages.length; i++) {
+        pdfBtn.textContent = `📄 PAGE ${i + 1}/${pages.length}`;
+        const canvas = await html2canvas(pages[i], {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#fdf4e3',
+          logging: false,
+          windowWidth: document.documentElement.scrollWidth
+        });
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        const imgWidth = pageWidth;
+        const imgHeight = (canvas.height * pageWidth) / canvas.width;
+
+        if (i > 0) pdf.addPage();
+
+        // if image is taller than page, scale to fit page height
+        if (imgHeight <= pageHeight) {
+          pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+        } else {
+          // multi-page slice for tall sections
+          let position = 0;
+          const sliceHeight = (canvas.width * pageHeight) / pageWidth; // pixels
+          let remaining = canvas.height;
+          let yOffset = 0;
+          let firstSlice = true;
+          while (remaining > 0) {
+            const slice = document.createElement('canvas');
+            slice.width = canvas.width;
+            slice.height = Math.min(sliceHeight, remaining);
+            const ctx = slice.getContext('2d');
+            ctx.drawImage(canvas, 0, yOffset, canvas.width, slice.height, 0, 0, canvas.width, slice.height);
+            const sliceData = slice.toDataURL('image/jpeg', 0.92);
+            const sliceImgHeight = (slice.height * pageWidth) / slice.width;
+            if (!firstSlice) pdf.addPage();
+            pdf.addImage(sliceData, 'JPEG', 0, 0, pageWidth, sliceImgHeight);
+            yOffset += slice.height;
+            remaining -= slice.height;
+            firstSlice = false;
+          }
+        }
+      }
+
+      pdf.save('Our-Story-3-Months.pdf');
+    } catch (e) {
+      console.error('PDF export failed:', e);
+      alert('PDF export had a problem — check console.');
+    } finally {
+      document.body.classList.remove('pdf-mode');
+      pdfBtn.disabled = false;
+      pdfBtn.textContent = originalText;
+    }
+  });
+</script>
+
+</body>
+</html>
